@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Spoofer Valorant - Centro de Recursos Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a0033 50%, #0f0f1e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #ff0055;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #ff0055;
+            text-shadow: 0 0 20px #ff0055;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb {
+            color: #aaa;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .breadcrumb a {
+            color: #ff0055;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #ff0055;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.1);
+        }
+
+        h2 {
+            color: #ff66cc;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff0055;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #ff0055;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .warning {
+            background: rgba(255, 100, 100, 0.1);
+            border-left: 4px solid #ff6464;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #ff6464;
+        }
+
+        .success {
+            background: rgba(255, 0, 85, 0.1);
+            border-left: 4px solid #ff0055;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success strong {
+            color: #ff0055;
+        }
+
+        .info {
+            background: rgba(255, 102, 204, 0.1);
+            border-left: 4px solid #ff66cc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info strong {
+            color: #ff66cc;
+        }
+
+        ol, ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .step {
+            background: rgba(255, 0, 85, 0.05);
+            border-left: 4px solid #ff66cc;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #ff0055;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .step-title {
+            color: #ff66cc;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: inline;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff0055 0%, #ff66cc 100%);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.8);
+        }
+
+        .back-button {
+            display: inline-block;
+            background: rgba(255, 0, 85, 0.2);
+            color: #ff0055;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid #ff0055;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 0, 85, 0.3);
+            cursor: pointer;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            background: rgba(255, 0, 85, 0.1);
+            border: 2px dashed #ff0055;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #ff0055;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+        }
+
+        code {
+            background: rgba(255, 0, 85, 0.1);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #ff66cc;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Verificar se a chave MENSAL foi validada
+        function validarFormatoMensal(chave) {
+            const regex = /^MENSAL-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}$/;
+            return regex.test(chave);
+        }
+
+        const chaveArmazenada = localStorage.getItem('tutorial_spoofer-valorant');
+        if (!chaveArmazenada || !validarFormatoMensal(chaveArmazenada.toUpperCase())) {
+            alert('⚠️ Acesso negado! Por favor, use a chave MENSAL válida na página inicial.');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <header>
+        <h1>🎯 Tutorial: Spoofer Valorant</h1>
+        <div class="breadcrumb">
+            <a onclick="window.location.href='index.html'">← Voltar para Home</a> | Atualizado em Fevereiro 2026
+        </div>
+    </header>
+
+    <div class="container">
+        <button class="back-button" onclick="window.location.href='index.html'">← Voltar para Home</button>
+
+        <!-- Imagem do Tutorial -->
+        <div style="text-align: center; margin: 30px 0;">
+            <img src="https://storage.mginex.cloud/0a5bdbf7-11a2-44d4-9896-7ed832f66a30.jpeg" alt="Spoofer Valorant Tutorial" style="width: 100%; max-width: 600px; border-radius: 10px; border: 2px solid #ff0055; box-shadow: 0 0 20px rgba(255, 0, 85, 0.3);" onerror="this.style.display='none'" />
+        </div>
+
+        <section>
+            <h2>📌 Introdução</h2>
+            <p>
+                Bem-vindo ao tutorial completo do <strong>Spoofer Valorant</strong>! Este programa oferece proteção de HWID (Hardware ID) para evitar bans permanentes em sua conta.
+            </p>
+            <p>
+                Este guia vai orientá-lo através de uma instalação segura, configuração adequada e troubleshooting de problemas comuns.
+            </p>
+            <div class="info">
+                <strong>💡 Importante:</strong> Use este programa com responsabilidade e dentro das regras de Valorant. Use por sua conta e risco.
+            </div>
+        </section>
+
+        <section>
+            <h2>📋 O que você vai aprender</h2>
+            <ul>
+                <li>✅ O que é um Spoofer e HWID</li>
+                <li>✅ Requisitos do sistema</li>
+                <li>✅ Download seguro do arquivo</li>
+                <li>✅ Instalação passo-a-passo</li>
+                <li>✅ Configuração correta</li>
+                <li>✅ Troubleshooting</li>
+                <li>✅ Boas práticas de segurança</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔐 O que é HWID Spoofer?</h2>
+            <p>
+                <strong>HWID</strong> significa "Hardware ID" - é um identificador único do seu PC baseado em componentes físicos como placa-mãe, SSD, etc.
+            </p>
+            <p>
+                Um <strong>Spoofer</strong> é um programa que altera ou mascara este identificador, oferecendo proteção contra bans permanentes baseados em HWID.
+            </p>
+            <div class="warning">
+                <strong>⚠️ Aviso Legal:</strong> Use apenas para fins legítimos. Qualquer uso para contornar baní em accounts banidas pode resultar em problemas legais.
+            </div>
+        </section>
+
+        <section>
+            <h2>🔧 Requisitos Mínimos</h2>
+            <ul>
+                <li><strong>Windows 10/11</strong> 64 bits</li>
+                <li><strong>RAM:</strong> Mínimo 4GB</li>
+                <li><strong>Privilégios de administrador</strong> (necessário para instalar drivers)</li>
+                <li><strong>Valorant</strong> instalado no PC</li>
+                <li><strong>Antivírus:</strong> Pode disparar alarmes (normal)</li>
+            </ul>
+            <div class="success">
+                <strong>✅ Verificação:</strong> Confirme que você atende a todos os requisitos acima.
+            </div>
+        </section>
+
+        <section>
+            <h2>📥 Passo 1: Preparar o PC</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                <span class="step-title">Desativar Proteções Temporariamente</span>
+            </div>
+            <p>Para instalação correta, você pode precisar desativar temporariamente:</p>
+            <ol>
+                <li>Windows Defender (Proteção em tempo real)</li>
+                <li>Qualquer outro antivírus</li>
+                <li>Firewall do Windows (opcional)</li>
+            </ol>
+            <div class="info">
+                <strong>💡 Lembrete:</strong> REATIVE estas proteções assim que terminar a instalação!
+            </div>
+        </section>
+
+        <section>
+            <h2>📥 Passo 2: Download da Aplicação</h2>
+            <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-title">Faça o Download</span>
+            </div>
+            <p>Clique no botão abaixo para baixar a versão mais recente:</p>
+            
+            <!-- ============================================
+                 LINK DE DOWNLOAD - EDITE AQUI
+                 ============================================ -->
+            <button class="download-button" onclick="alert('Link de download será adicionado em breve. Você receberá via WhatsApp/Email.');">
+                📥 Baixar Spoofer Valorant v2.1
+            </button>
+            <div class="success">
+                <strong>✅ Download:</strong> O arquivo será baixado como ZIP. Guarde em local seguro.
+            </div>
+        </section>
+
+        <section>
+            <h2>📦 Passo 3: Descompactar o Arquivo</h2>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-title">Extrair o ZIP</span>
+            </div>
+            <ol>
+                <li>Localize o arquivo baixado (geralmente em Downloads)</li>
+                <li>Clique <strong>direito</strong> → <strong>"Extrair aqui"</strong> ou use 7-Zip/WinRAR</li>
+                <li>Uma pasta será criada com o nome do Spoofer</li>
+                <li>Abra a pasta descompactada</li>
+            </ol>
+            <div class="success">
+                <strong>✅ Sucesso:</strong> Pasta descompactada e pronta!
+            </div>
+        </section>
+
+        <section>
+            <h2>⚙️ Passo 4: Instalação</h2>
+            <div class="step">
+                <span class="step-number">4</span>
+                <span class="step-title">Executar o Instalador</span>
+            </div>
+            <ol>
+                <li>Abra a pasta descompactada</li>
+                <li>Localize <strong>Setup.exe</strong> ou <strong>Install.exe</strong></li>
+                <li>Clique <strong>direito</strong> → <strong>"Executar como administrador"</strong></li>
+                <li>Clique <strong>"Sim"</strong> na pergunta de controle de conta</li>
+                <li>Siga as instruções na tela</li>
+                <li>Aguarde a instalação completar (normalmente 1-2 minutos)</li>
+            </ol>
+            <div class="success">
+                <strong>✅ Instalado:</strong> Spoofer está instalado e pronto!
+            </div>
+        </section>
+
+        <section>
+            <h2>⚙️ Passo 5: Configuração</h2>
+            <div class="step">
+                <span class="step-number">5</span>
+                <span class="step-title">Configurar o Spoofer</span>
+            </div>
+            <h3>Configurações Recomendadas:</h3>
+            <ol>
+                <li>Abra o Spoofer (atalho na Área de Trabalho ou Menu Iniciar)</li>
+                <li>Na aba <strong>"Settings"</strong>:
+                    <ul>
+                        <li>✅ Ative <strong>"Spoof HWID"</strong></li>
+                        <li>✅ Ative <strong>"Spoof GUID"</strong></li>
+                        <li>✅ Ative <strong>"Auto-Spoof on Startup"</strong></li>
+                        <li>Deixe outras opções no padrão</li>
+                    </ul>
+                </li>
+                <li>Clique em <strong>"Apply"</strong> ou <strong>"Salvar"</strong></li>
+                <li>Reinicie o PC</li>
+            </ol>
+            <div class="info">
+                <strong>💡 Dica:</strong> O programa rodará automaticamente ao iniciar o Windows após a configuração.
+            </div>
+        </section>
+
+        <section>
+            <h2>🎮 Passo 6: Testando com Valorant</h2>
+            <div class="step">
+                <span class="step-number">6</span>
+                <span class="step-title">Verificar Funcionamento</span>
+            </div>
+            <ol>
+                <li>Certifique-se de que o Spoofer está rodando (ícone na barra de tarefas)</li>
+                <li>Inicie Valorant normalmente</li>
+                <li>Faça login na sua conta</li>
+                <li>Se sem erros, o spoofer está funcionando &nbsp;</li>
+                <li>Desfrute de suas partidas com proteção de HWID! 🎮</li>
+            </ol>
+            <div class="success">
+                <strong>✅ Completo:</strong> Spoofer está ativo e protegendo sua conta!
+            </div>
+        </section>
+
+        <section>
+            <h2>🐛 Troubleshooting: Problemas Comuns</h2>
+
+            <h3>❌ Problema: "Erro ao iniciar" ou "Acesso negado"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Execute sempre como <strong>Administrador</strong></li>
+                <li>Desative antivírus durante instalação</li>
+                <li>Reinstale completamente o programa</li>
+            </ul>
+
+            <h3>❌ Problema: "Valorant não inicia com Spoofer ativo"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Verifique se o Spoofer está totalmente carregado (espere 5 segundos)</li>
+                <li>Desative e reative o Spoofer</li>
+                <li>Reinicie o PC completamente</li>
+            </ul>
+
+            <h3>❌ Problema: "Sistema pede para reiniciar"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>O Spoofer pode ter instalado drivers - reinicie conforme solicitado</li>
+                <li>Isto é normal e necessário</li>
+            </ul>
+
+            <h3>❌ Problema: "Antivírus quarentena o arquivo"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Adicione o programa a exceções do antivírus</li>
+                <li>Configure Exclusão para a pasta de instalação</li>
+                <li>Desative temporariamente durante uso</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔒 Boas Práticas de Segurança</h2>
+            <ul>
+                <li>🔐 Sempre mantenha o Spoofer atualizado</li>
+                <li>🛡️ Nunca compartilhe o arquivo com estranhos</li>
+                <li>🔄 Faça backup das suas configurações</li>
+                <li>📊 Monitore atividades de rede suspeitas</li>
+                <li>✅ Reative seu antivírus após a instalação</li>
+                <li>🚫 Não use proxies ou VPNs junto com Spoofer sem testar primeiro</li>
+            </ul>
+        </section>
+
+        <button class="back-button" onclick="window.location.href='index.html'">← Voltar para Home</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Centro de Recursos Pro - Tutorial Spoofer Valorant</p>
+        <p>Desenvolvido com ❤️ para você | Última atualização: Fevereiro 2026</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Skin Changer - Centro de Recursos Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a0033 50%, #0f0f1e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #00ff88;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #00ff88;
+            text-shadow: 0 0 20px #00ff88;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb {
+            color: #aaa;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .breadcrumb a {
+            color: #00ff88;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        h2 {
+            color: #00ffff;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #00ff88;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .warning {
+            background: rgba(255, 100, 100, 0.1);
+            border-left: 4px solid #ff6464;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #ff6464;
+        }
+
+        .success {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 4px solid #00ff88;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success strong {
+            color: #00ff88;
+        }
+
+        .info {
+            background: rgba(0, 200, 255, 0.1);
+            border-left: 4px solid #00c8ff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info strong {
+            color: #00c8ff;
+        }
+
+        ol, ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .step {
+            background: rgba(0, 255, 200, 0.05);
+            border-left: 4px solid #00ffc8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #00ff88;
+            color: #000;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .step-title {
+            color: #00ffff;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: inline;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #00ff88 0%, #00ffff 100%);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+        }
+
+        :disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        video {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: block;
+            border: 2px solid #00ff88;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid #00ff88;
+        }
+
+        .back-button:hover {
+            background: rgba(0, 255, 136, 0.3);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Verificar se a chave hexadecimal (32 caracteres) foi validada
+        function validarFormatoSkinChanger(chave) {
+            const regex = /^[a-fA-F0-9]{32}$/;
+            return regex.test(chave);
+        }
+
+        const chaveArmazenada = localStorage.getItem('tutorial_skin-changer');
+        if (!chaveArmazenada || !validarFormatoSkinChanger(chaveArmazenada)) {
+            alert('⚠️ Acesso negado! Por favor, use a chave Skin Changer válida na página inicial.');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <header>
+        <h1>🎨 Tutorial: Skin Changer</h1>
+        <div class="breadcrumb">
+            <a onclick="window.location.href='index.html'">← Voltar para Home</a> | Atualizado em Fevereiro 2026
+        </div>
+    </header>
+
+    <div class="container">
+        <button class="back-button" onclick="window.location.href='index.html'">← Voltar para Home</button>
+
+        <!-- Imagem do Tutorial -->
+        <div style="text-align: center; margin: 30px 0;">
+            <img src="https://media.discordapp.net/attachments/1469467379019944170/1471732268832919593/image.png?ex=6999e43c&is=699892bc&hm=566646746bbc51e17803362edc231908ff5f7f9b1beaa1789aeef419abe0ed2c&=&format=webp&quality=lossless&width=1536&height=864" alt="Skin Changer Tutorial" style="width: 100%; max-width: 600px; border-radius: 10px; border: 2px solid #00ff88; box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);" onerror="this.style.display='none'" />
+        </div>
+
+        <section>
+            <h2>📌 Introdução</h2>
+            <p>
+                Bem-vindo ao tutorial completo do <strong>Skin Changer</strong>! Este é um guia passo-a-passo que vai te ensinar como instalar, configurar e usar o Skin Changer com segurança.
+            </p>
+            <p>
+                Se você é iniciante, não se preocupe! Vamos abordar tudo desde o zero, incluindo como evitar problemas com antivírus e como resolver possíveis erros.
+            </p>
+            <div class="info">
+                <strong>💡 Dica:</strong> Tenha uma conexão estável e 30 minutos livres para seguir este tutorial completamente.
+            </div>
+        </section>
+
+        <section>
+            <h2>📋 O que você vai aprender</h2>
+            <ul>
+                <li>✅ Como baixar o Skin Changer com segurança</li>
+                <li>✅ Como desativar antivírus sem prejudicar seu PC</li>
+                <li>✅ Instalação passo-a-passo</li>
+                <li>✅ Primeiras configurações</li>
+                <li>✅ Troubleshooting: resolva erros comuns</li>
+                <li>✅ Tomar cuidado com a segurança do seu PC</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔒 Requisitos Mínimos</h2>
+            <ul>
+                <li><strong>Windows 10/11</strong> (64 bits - recomendado)</li>
+                <li><strong>RAM:</strong> Mínimo 4GB (8GB recomendado)</li>
+                <li><strong>Espaço em disco:</strong> 500MB livres</li>
+                <li><strong>Arquivo:</strong> arquivo-skin-changer-vx.x.zip</li>
+                <li><strong>Software:</strong> 7-Zip ou WinRAR para descompactar</li>
+            </ul>
+            <div class="warning">
+                <strong>⚠️ Aviso:</strong> Este tutorial é apenas para fins educacionais. Use por sua conta e risco.
+            </div>
+        </section>
+
+        <section>
+            <h2>📥 Passo 1: Download</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                <span class="step-title">Faça o Download do Arquivo</span>
+            </div>
+            <p>Clique no botão abaixo para baixar a versão mais recente:</p>
+            <button class="download-button" onclick="alert('Link de download será adicionado em breve. Você receberá via WhatsApp/Email.');">
+                📥 Baixar Skin Changer v3.2
+            </button>
+            <div class="info">
+                <strong>💡 Nota:</strong> O arquivo deve ter o nome similar a: <code>skin-changer-3.2.zip</code>
+            </div>
+        </section>
+
+        <section>
+            <h2>🛡️ Passo 2: Preparar seu Antivírus</h2>
+            <p>
+                O Skin Changer pode disparar alertas em antivírus. Isso é normal! Vamos desativar temporariamente para realizar a instalação.
+            </p>
+            
+            <h3>🔹 Windows Defender (Antivírus do Windows):</h3>
+            <ol>
+                <li>Abra o <strong>Configurações</strong> (Tecle Windows + I)</li>
+                <li>Vá para <strong>Privacidade e Segurança</strong></li>
+                <li>Clique em <strong>Proteção contra vírus e ameaças</strong></li>
+                <li>Clique em <strong>Gerenciar configurações</strong></li>
+                <li>Desative a <strong>Proteção em tempo real</strong> (mude o toggle para OFF)</li>
+                <li>Confirme digitando "sim" se pedir</li>
+            </ol>
+
+            <h3>🔹 Outros Antivírus (Avast, AVG, Kaspersky, etc.)</h3>
+            <ol>
+                <li>Abra o seu programa antivírus</li>
+                <li>Procure por "Proteção em tempo real" ou "Real-time Protection"</li>
+                <li>Desative temporariamente</li>
+                <li>Alguns podem pedir uma senhan (deixe em branco ou clique "OK")</li>
+            </ol>
+
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> Depois de terminar a instalação, <strong>REATIVE o antivírus</strong>! Deixar desativado deixa seu PC vulnerável.
+            </div>
+        </section>
+
+        <section>
+            <h2>📦 Passo 3: Descompactar o Arquivo</h2>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-title">Extrair o ZIP</span>
+            </div>
+            <ol>
+                <li>Localize o arquivo <code>skin-changer-3.2.zip</code> onde você baixou (geralmente <strong>Downloads</strong>)</li>
+                <li>Clique <strong>direito</strong> no arquivo → Selecione <strong>"Extrair aqui"</strong> (ou use 7-Zip / WinRAR)</li>
+                <li>Aguarde a extração (pode levar alguns segundos)</li>
+                <li>Uma pasta chamada <strong>skin-changer-3.2</strong> será criada</li>
+            </ol>
+            <div class="success">
+                <strong>✅ Sucesso:</strong> Você agora tem a pasta descompactada!
+            </div>
+        </section>
+
+        <section>
+            <h2>⚙️ Passo 4: Instalação</h2>
+            <div class="step">
+                <span class="step-number">4</span>
+                <span class="step-title">Executar o Instalador</span>
+            </div>
+            <ol>
+                <li>Abra a pasta <strong>skin-changer-3.2</strong></li>
+                <li>Localize o arquivo chamado <strong>Setup.exe</strong></li>
+                <li>Clique <strong>direito</strong> → <strong>"Executar como administrador"</strong></li>
+                <li>Clique <strong>"Sim"</strong> quando perguntado "Deseja permitir que este app faça alterações?"</li>
+                <li>Siga a instalação (ela é automática, leva ~30 segundos)</li>
+                <li>Quando terminar, feche a janela de instalação</li>
+            </ol>
+            <div class="success">
+                <strong>✅ Instalado:</strong> O programa agora está pronto para usar!
+            </div>
+        </section>
+
+        <section>
+            <h2>🎨 Passo 5: Primeiro Uso</h2>
+            <div class="step">
+                <span class="step-number">5</span>
+                <span class="step-title">Iniciar o Skin Changer</span>
+            </div>
+            <ol>
+                <li>Abra o <strong>Menu Iniciar</strong> (tecla Windows)</li>
+                <li>Procure por <strong>"Skin Changer"</strong></li>
+                <li>Clique para abrir</li>
+                <li>Aguarde o programa carregar (primeira vez demora mais)</li>
+                <li>Explore a interface e escolha seu skin favorito!</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>🐛 Troubleshooting: Problemas Comuns</h2>
+
+            <h3>❌ Problema: "Arquivo corrompido" ou "Não consegue extrair"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Baixe novamente o arquivo</li>
+                <li>Certifique-se de usar 7-Zip ou WinRAR (atualizado)</li>
+                <li>Tente extrair em uma pasta diferente (ex: C:\temp\)</li>
+            </ul>
+
+            <h3>❌ Problema: "Windows protegeu seu PC"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Clique em <strong>"Informações adicionais"</strong></li>
+                <li>Depois clique em <strong>"Executar assim mesmo"</strong></li>
+                <li>Isto é normal para programas não certificados</li>
+            </ul>
+
+            <h3>❌ Problema: O programa não abre ou trava no
+
+ início</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Desinstale completamente (Configurações → Programas → Remover)</li>
+                <li>Reinicie o PC</li>
+                <li>Faça uma nova instalação limpa</li>
+                <li>Se persistir, contate o suporte</li>
+            </ul>
+
+            <h3>❌ Problema: Antivírus bloqueia mesmo desativado</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Coloque o arquivo em quarentena: pesquise nas configurações do seu antivírus</li>
+                <li>Crie uma exceção/whitelist para a pasta do Skin Changer</li>
+                <li>Tente em Modo de Segurança (F8 ao ligar o PC)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>✅ Passo 6: Ativar o Antivírus Novamente</h2>
+            <p>
+                <strong>MUITO IMPORTANTE:</strong> Depois que a instalação está completa, você DEVE reativar a proteção do seu PC!
+            </p>
+            <ul>
+                <li>Volte em <strong>Configurações → Proteção contra vírus</strong></li>
+                <li>Ative a <strong>Proteção em tempo real</strong> novamente</li>
+                <li>Confirme as mudanças</li>
+            </ul>
+            <div class="success">
+                <strong>✅ Completo:</strong> Seu PC está seguro novamente!
+            </div>
+        </section>
+
+        <section>
+            <h2>❤️ Próximos Passos</h2>
+            <ul>
+                <li>Explore todos os skins disponíveis</li>
+                <li>Customize conforme sua preferência</li>
+                <li>Se tiver dúvidas, consulte o suporte técnico</li>
+                <li>Compartilhe este tutorial com amigos</li>
+            </ul>
+        </section>
+
+        <button class="back-button" onclick="window.location.href='index.html'">← Voltar para Home</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Centro de Recursos Pro - Tutorial Skin Changer</p>
+        <p>Desenvolvido com ❤️ para você | Última atualização: Fevereiro 2026</p>
+    </footer>
+</body>
+</html>

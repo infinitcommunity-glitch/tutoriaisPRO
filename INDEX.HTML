@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Recursos Pro - Tutoriais & Downloads</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a0033 50%, #0f0f1e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #00ff88;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #00ff88;
+            text-shadow: 0 0 20px #00ff88;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #aaa;
+            font-size: 1.1em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #00ff88;
+            margin: 40px 0 20px 0;
+            padding-left: 10px;
+            border-left: 4px solid #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            background: rgba(0, 255, 136, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+            border-color: #00ffff;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            color: #00ffff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .card-description {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .card-button {
+            background: linear-gradient(90deg, #00ff88 0%, #00ffff 100%);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+        }
+
+        .player-section {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .player-section h2 {
+            color: #ff00ff;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            border-radius: 10px;
+            border: 2px solid #ff00ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+        }
+
+        /* Modal de Autenticação */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a0033 100%);
+            margin: 10% auto;
+            padding: 30px;
+            border: 2px solid #00ff88;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        .modal-content p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .input-key {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1em;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .input-key::placeholder {
+            color: #666;
+        }
+
+        .input-key:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            background: rgba(0, 255, 136, 0.2);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-unlock {
+            flex: 1;
+            background: linear-gradient(90deg, #00ff88 0%, #00ffff 100%);
+            color: #000;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-unlock:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .error-message {
+            color: #ff6464;
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            iframe {
+                height: 200px;
+            }
+
+            .modal-content {
+                width: 85%;
+                margin: 30% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎮 Centro de Recursos Pro</h1>
+        <p>Tutoriais completos, downloads e conteúdo exclusivo para você</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2 class="section-title">📚 Tutoriais em Destaque</h2>
+            <div class="cards-grid">
+                <div class="card" onclick="verificarKey('skin-changer', 'tutorial-skin-changer.html')">
+                    <div class="card-title">🎨 Skin Changer</div>
+                    <div class="card-description">
+                        Aprenda passo a passo como instalar e usar o Skin Changer. Inclui guia de antivírus e troubleshooting.
+                    </div>
+                    <button class="card-button">Acessar Tutorial →</button>
+                </div>
+
+                <div class="card" onclick="verificarKey('warzone', 'tutorial-warzone.html')">
+                    <div class="card-title">🎮 Warzone</div>
+                    <div class="card-description">
+                        Tutorial completo do Warzone. Instalação, otimização e dicas avançadas.
+                    </div>
+                    <button class="card-button">Acessar Tutorial →</button>
+                </div>
+
+                <div class="card" onclick="verificarKey('fivem', 'tutorial-fivem.html')">
+                    <div class="card-title">🏙️ FiveM</div>
+                    <div class="card-description">
+                        Guia passo-a-passo para FiveM. Instalação, servidores e customização.
+                    </div>
+                    <button class="card-button">Acessar Tutorial →</button>
+                </div>
+
+                <div class="card" onclick="verificarKey('proxy-menu', 'tutorial-proxy-menu.html', true)">
+                    <div class="card-title">🎛️ Proxy Menu</div>
+                    <div class="card-description">
+                        Tutorial completo do Proxy Menu. Instalação, ativação e configuração avançada.
+                    </div>
+                    <button class="card-button">Acessar Tutorial →</button>
+                </div>
+
+                <div class="card" onclick="verificarKey('spoofer-valorant', 'tutorial-spoofer-valorant.html')">
+                    <div class="card-title">🎯 Spoofer Valorant</div>
+                    <div class="card-description">
+                        Tutorial do Spoofer Valorant. Proteção de HWID e configuração segura.
+                    </div>
+                    <button class="card-button">Acessar Tutorial →</button>
+                </div>
+
+                <div class="card" onclick="verificarKey('spoofer-fivem', 'tutorial-spoofer-fivem.html')">
+                    <div class="card-title">🏆 Spoofer FiveM</div>
+                    <div class="card-description">
+                        Guia completo do Spoofer FiveM. Proteção de ban e uso seguro.
+                    </div>
+                    <button class="card-button">Acessar Tutorial →</button>
+                </div>
+
+                <div class="card" style="cursor: default; opacity: 0.6;">
+                    <div class="card-title">⚙️ Troubleshooting</div>
+                    <div class="card-description">
+                        Problemas comuns e soluções. Se algo não está funcionando, encontre a resposta aqui.
+                    </div>
+                    <button class="card-button" style="cursor: not-allowed;">Em Breve ⏳</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="player-section">
+            <h2>🎵 Ouça Nossa Rádio Pro</h2>
+            <p style="margin-bottom: 20px; color: #aaa;">Música ambiente para estudar e aprender</p>
+            <audio controls style="width: 100%; max-width: 500px;">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Seu navegador não suporta reprodução de áudio.
+            </audio>
+        </section>
+
+        <section>
+            <h2 class="section-title">📥 Downloads Rápidos</h2>
+            <div class="cards-grid">
+                <div class="card" style="cursor: default;">
+                    <div class="card-title">📦 Skin Changer v3.2</div>
+                    <div class="card-description">
+                        Última versão com melhorias de compatibilidade e segurança.
+                    </div>
+                    <a href="#" class="card-button" onclick="alert('Link de download virá breve'); return false;">Baixar →</a>
+                </div>
+
+                <div class="card" style="cursor: default;">
+                    <div class="card-title">📊 Documentação PDF</div>
+                    <div class="card-description">
+                        Guia completo em PDF para consultar offline.
+                    </div>
+                    <a href="#" class="card-button" onclick="alert('PDF em desenvolvimento'); return false;">Download →</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Centro de Recursos Pro. Todos os direitos reservados.</p>
+        <p>Desenvolvido com ❤️ para você</p>
+    </footer>
+
+    <!-- Modal de Autenticação -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2>🔐 Acesso Restrito</h2>
+            <p id="descricaoChave">Digite a chave para acessar este tutorial:</p>
+            <input type="text" id="keyInput" class="input-key" placeholder="Digite sua chave..." />
+            <div class="error-message" id="errorMessage">⚠️ Chave incorreta! Tente novamente.</div>
+            <div class="modal-buttons">
+                <button class="btn-unlock" onclick="validarKey()">🔓 Desbloquear</button>
+                <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuração de chaves por tutorial
+        const CHAVES = {
+            'skin-changer': null,      // Será validado por regex (32 caracteres hex)
+            'warzone': null,           // Será validado por regex (MENSAL)
+            'fivem': null,             // Será validado por regex (MENSAL)
+            'spoofer-valorant': null,  // Será validado por regex (MENSAL)
+            'spoofer-fivem': null,     // Será validado por regex (MENSAL)
+            'proxy-menu': null         // Será validado por regex (MENSAL)
+        };
+
+        let tutorialAtual = null;
+        let urlTutorial = null;
+        let ehSkinChanger = false;
+
+        // Função para abrir modal de autenticação
+        function verificarKey(tutorial, url, isProxyMenu = false) {
+            tutorialAtual = tutorial;
+            urlTutorial = url;
+            ehSkinChanger = tutorial === 'skin-changer';
+            document.getElementById('authModal').style.display = 'block';
+            document.getElementById('keyInput').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Atualizar placeholder e descrição conforme tutorial
+            if (ehSkinChanger) {
+                document.getElementById('keyInput').placeholder = '32 caracteres hexadecimais';
+                document.getElementById('descricaoChave').textContent = 'Digite sua chave Skin Changer (32 caracteres):';
+            } else {
+                document.getElementById('keyInput').placeholder = 'MENSAL-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx';
+                document.getElementById('descricaoChave').textContent = 'Digite sua chave de subscrição mensal:';
+            }
+            
+            document.getElementById('keyInput').focus();
+        }
+
+        // Função para validar formato de chave MENSAL
+        function validarFormatoMensal(chave) {
+            // Regex para validar: MENSAL-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx
+            const regex = /^MENSAL-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}$/;
+            return regex.test(chave);
+        }
+
+        // Função para validar formato de chave Skin Changer (32 caracteres hexadecimais)
+        function validarFormatoSkinChanger(chave) {
+            // Regex para validar: 32 caracteres hexadecimais (0-9, a-f, A-F)
+            const regex = /^[a-fA-F0-9]{32}$/;
+            return regex.test(chave);
+        }
+
+        // Função para validar a chave
+        function validarKey() {
+            const chaveDigitada = document.getElementById('keyInput').value;
+            const errorMsg = document.getElementById('errorMessage');
+            let chaveValida = false;
+
+            if (ehSkinChanger) {
+                // Para Skin Changer, validar formato hexadecimal de 32 caracteres
+                chaveValida = validarFormatoSkinChanger(chaveDigitada.toLowerCase());
+                if (!chaveValida) {
+                    errorMsg.textContent = '⚠️ Formato incorreto! Use 32 caracteres hexadecimais (0-9, a-f).';
+                }
+            } else {
+                // Para todos os outros tutoriais, validar formato MENSAL
+                chaveValida = validarFormatoMensal(chaveDigitada.toUpperCase());
+                if (!chaveValida) {
+                    errorMsg.textContent = '⚠️ Formato incorreto! Use: MENSAL-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx';
+                }
+            }
+
+            if (chaveValida) {
+                // Chave correta - salva no localStorage e redireciona
+                localStorage.setItem('tutorial_' + tutorialAtual, chaveDigitada.toLowerCase());
+                document.getElementById('authModal').style.display = 'none';
+                window.location.href = urlTutorial;
+            } else {
+                // Chave incorreta - mostra erro
+                errorMsg.style.display = 'block';
+                document.getElementById('keyInput').value = '';
+                document.getElementById('keyInput').focus();
+            }
+        }
+
+        // Fechar modal
+        function fecharModal() {
+            document.getElementById('authModal').style.display = 'none';
+            document.getElementById('keyInput').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Permitir Enter para enviar
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('keyInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    validarKey();
+                }
+            });
+        });
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('authModal');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        }
+    </script>
+</body>
+</html>

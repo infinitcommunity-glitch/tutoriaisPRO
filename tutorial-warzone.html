@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Warzone - Centro de Recursos Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a0033 50%, #0f0f1e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #ff6b00;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #ff6b00;
+            text-shadow: 0 0 20px #ff6b00;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb {
+            color: #aaa;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .breadcrumb a {
+            color: #ff6b00;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #ff6b00;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.1);
+        }
+
+        h2 {
+            color: #ffaa00;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff6b00;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #ff6b00;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .warning {
+            background: rgba(255, 100, 100, 0.1);
+            border-left: 4px solid #ff6464;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #ff6464;
+        }
+
+        .success {
+            background: rgba(255, 107, 0, 0.1);
+            border-left: 4px solid #ff6b00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success strong {
+            color: #ff6b00;
+        }
+
+        .info {
+            background: rgba(255, 170, 0, 0.1);
+            border-left: 4px solid #ffaa00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .info strong {
+            color: #ffaa00;
+        }
+
+        ol, ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .step {
+            background: rgba(255, 107, 0, 0.05);
+            border-left: 4px solid #ffaa00;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #ff6b00;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .step-title {
+            color: #ffaa00;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: inline;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff6b00 0%, #ffaa00 100%);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.8);
+        }
+
+        .back-button {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.2);
+            color: #ff6b00;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid #ff6b00;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 107, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            background: rgba(255, 107, 0, 0.1);
+            border: 2px dashed #ff6b00;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #ff6b00;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+        }
+
+        code {
+            background: rgba(255, 107, 0, 0.1);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #ffaa00;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Verificar se a chave MENSAL foi validada
+        function validarFormatoMensal(chave) {
+            const regex = /^MENSAL-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}-[A-Za-z0-9]{5}$/;
+            return regex.test(chave);
+        }
+
+        const chaveArmazenada = localStorage.getItem('tutorial_warzone');
+        if (!chaveArmazenada || !validarFormatoMensal(chaveArmazenada.toUpperCase())) {
+            alert('⚠️ Acesso negado! Por favor, use a chave MENSAL válida na página inicial.');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <header>
+        <h1>🎮 Tutorial: Warzone</h1>
+        <div class="breadcrumb">
+            <a onclick="window.location.href='index.html'">← Voltar para Home</a> | Atualizado em Fevereiro 2026
+        </div>
+    </header>
+
+    <div class="container">
+        <button class="back-button" onclick="window.location.href='index.html'">← Voltar para Home</button>
+
+        <!-- Imagem do Tutorial -->
+        <div style="text-align: center; margin: 30px 0;">
+            <img src="https://storage.mginex.cloud/4c760c68-116f-4694-8b96-a766ca30a37c.png" alt="Warzone Tutorial" style="width: 100%; max-width: 600px; border-radius: 10px; border: 2px solid #ff6b00; box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);" onerror="this.style.display='none'" />
+        </div>
+
+        <section>
+            <h2>📌 Introdução</h2>
+            <p>
+                Bem-vindo ao tutorial completo do <strong>Warzone</strong>! Este é um guia passo-a-passo que vai te ensinar como instalar, configurar e otimizar o Warzone para melhor desempenho.
+            </p>
+            <p>
+                Se você é iniciante, não se preocupe! Vamos abordar tudo desde o zero, incluindo como configurar corretamente e resolver problemas comuns.
+            </p>
+            <div class="info">
+                <strong>💡 Dica:</strong> Tenha uma conexão estável e 1 hora livre para seguir este tutorial completamente.
+            </div>
+        </section>
+
+        <section>
+            <h2>📋 O que você vai aprender</h2>
+            <ul>
+                <li>✅ Como fazer download do Warzone</li>
+                <li>✅ Requisitos mínimos e recomendados</li>
+                <li>✅ Instalação passo-a-passo</li>
+                <li>✅ Otimização de gráficos</li>
+                <li>✅ Configuração de controles</li>
+                <li>✅ Troubleshooting: resolva erros comuns</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🔧 Requisitos Mínimos</h2>
+            <h3>Sistema Operacional:</h3>
+            <ul>
+                <li><strong>Windows 10/11</strong> (64 bits)</li>
+            </ul>
+            <h3>Hardware:</h3>
+            <ul>
+                <li><strong>CPU:</strong> Intel Core i5 ou AMD Ryzen 5</li>
+                <li><strong>RAM:</strong> Mínimo 8GB (16GB recomendado)</li>
+                <li><strong>GPU:</strong> NVIDIA GTX 960 / AMD R9 390 ou superior</li>
+                <li><strong>Espaço em disco:</strong> 150GB SSD (rápido recomendado)</li>
+            </ul>
+            <div class="info">
+                <strong>💡 Nota:</strong> Especificações podem variar dependendo de atualizações do jogo.
+            </div>
+        </section>
+
+        <section>
+            <h2>📥 Passo 1: Download</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                <span class="step-title">Faça o Download do Warzone</span>
+            </div>
+            <p>O Warzone é disponibilizado através do <strong>Battle.net</strong>. Siga os passos:</p>
+            <ol>
+                <li>Acesse <strong>www.battle.net</strong></li>
+                <li>Clique em <strong>Baixar</strong> ou <strong>Instalar</strong></li>
+                <li>Faça login ou crie sua conta Blizzard</li>
+                <li>Procure por <strong>Call of Duty: Warzone</strong></li>
+                <li>Clique em <strong>Instalar</strong></li>
+            </ol>
+            
+            <!-- ============================================
+                 LINK DE DOWNLOAD - EDITE AQUI
+                 ============================================ -->
+            <button class="download-button" onclick="window.open('https://www.battle.net', '_blank');">
+                📥 Ir para Battle.net
+            </button>
+            <div class="success">
+                <strong>✅ Baixando:</strong> O download começará automaticamente!
+            </div>
+        </section>
+
+        <section>
+            <h2>⚙️ Passo 2: Instalação</h2>
+            <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-title">Instalar o Warzone</span>
+            </div>
+            <ol>
+                <li>Aguarde o download do Launcher Battle.net completar</li>
+                <li>Execute o instalador do Battle.net</li>
+                <li>Siga as instruções na tela</li>
+                <li>Escolha a pasta de instalação (SSD recomendado)</li>
+                <li>Aguarde a instalação completar (pode levar 30-45 minutos)</li>
+                <li>Quando pronto, clique em <strong>Iniciar</strong></li>
+            </ol>
+            <div class="success">
+                <strong>✅ Instalado:</strong> Warzone está pronto para jogar!
+            </div>
+        </section>
+
+        <section>
+            <h2>🎮 Passo 3: Configuração Inicial</h2>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-title">Primeiras Configurações</span>
+            </div>
+            <h3>Gráficos Recomendados (para bom desempenho):</h3>
+            <ul>
+                <li><strong>Resolução:</strong> 1920x1080 (Full HD)</li>
+                <li><strong>Modo de Vídeo:</strong> Tela cheia</li>
+                <li><strong>FPS:</strong> 144+ recomendado (ou máximo da sua tela)</li>
+                <li><strong>Qualidade Gráfica:</strong> Alta/Média (dependendo do PC)</li>
+                <li><strong>Ray Tracing:</strong> Desativado (consome muita VRAM)</li>
+                <li><strong>DLSS:</strong> Ativado se tiver GPU NVIDIA</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🎮 Passo 4: Controles e Sensibilidade</h2>
+            <div class="step">
+                <span class="step-number">4</span>
+                <span class="step-title">Configurar Controles</span>
+            </div>
+            <h3>Configurações Recomendadas (Mouse/Teclado):</h3>
+            <ul>
+                <li><strong>Sensibilidade do Mouse:</strong> 5-8 (ajuste conforme conforto)</li>
+                <li><strong>ADS Sensibilidade:</strong> 1.0x</li>
+                <li><strong>Movimento para Frente:</strong> W</li>
+                <li><strong>Movimento para Trás:</strong> S</li>
+                <li><strong>Movimento Esquerda:</strong> A</li>
+                <li><strong>Movimento Direita:</strong> D</li>
+                <li><strong>Pular:</strong> Barra de Espaço</li>
+                <li><strong>Mira:</strong> Botão direito do mouse</li>
+                <li><strong>Atirar:</strong> Clique esquerdo</li>
+                <li><strong>Recarga:</strong> R</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>🐛 Troubleshooting: Problemas Comuns</h2>
+
+            <h3>❌ Problema: "Jogo não inicia ou trava na tela de carregamento"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Reinicie o PC completamente</li>
+                <li>Desinstale e reinstale o jogo</li>
+                <li>Verifique se a GPU está atualizada</li>
+                <li>Tente rodar em modo compatibilidade (Windows 10)</li>
+            </ul>
+
+            <h3>❌ Problema: "FPS baixo ou travamentos"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Diminua a resolução para 1600x900</li>
+                <li>Desative Ray Tracing e sombras de alta qualidade</li>
+                <li>Feche programas de fundo (Chrome, Discord, etc.)</li>
+                <li>Atualize os drivers da placa de vídeo</li>
+            </ul>
+
+            <h3>❌ Problema: "Erro de conexão ou lag"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Reinicie o roteador de internet</li>
+                <li>Desconecte outros dispositivos da WiFi</li>
+                <li>Use conexão com fio (Ethernet) se possível</li>
+                <li>Verifique a velocidade da internet (mínimo 10 Mbps)</li>
+            </ul>
+
+            <h3>❌ Problema: "Erro de atualização ou arquivo corrompido"</h3>
+            <p><strong>Solução:</strong></p>
+            <ul>
+                <li>Abra o Battle.net</li>
+                <li>Clique em <strong>Options → Scan and Repair</strong></li>
+                <li>Aguarde o processo completar</li>
+                <li>Tente iniciar novamente</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>✅ Dicas Extras para Melhorar seu Desempenho</h2>
+            <ul>
+                <li>🔊 Ative o áudio 3D para melhor localização de inimigos</li>
+                <li>🎯 Use crosshair padrão (mais fácil de mirar)</li>
+                <li>⚙️ Desative motionblur para melhor reatividade</li>
+                <li>📊 Monitore a temperatura do PC (use MSI Afterburner)</li>
+                <li>🌐 Jogue em servidores próximos geograficamente</li>
+            </ul>
+        </section>
+
+        <button class="back-button" onclick="window.location.href='index.html'">← Voltar para Home</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Centro de Recursos Pro - Tutorial Warzone</p>
+        <p>Desenvolvido com ❤️ para você | Última atualização: Fevereiro 2026</p>
+    </footer>
+</body>
+</html>
